@@ -17,6 +17,7 @@ export function LeadForm() {
   const [zip, setZip] = useState("");
   const [serviceType, setServiceType] = useState("");
   const [phone, setPhone] = useState("");
+  const [smsReminder, setSmsReminder] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const validateStep1 = () => {
@@ -42,7 +43,21 @@ export function LeadForm() {
 
   const handleStep2 = (e: React.FormEvent) => {
     e.preventDefault();
-    if (validateStep2()) submitStep2({ phone });
+    if (validateStep2()) {
+      if (smsReminder) {
+        localStorage.setItem("ser_sms_reminder", JSON.stringify({ phone, enabled: true }));
+      }
+      submitStep2({ phone });
+    }
+  };
+
+  const handleReset = () => {
+    setErrors({});
+    reset();
+    setZip("");
+    setPhone("");
+    setServiceType("");
+    setSmsReminder(false);
   };
 
   const formatPhone = (val: string) => {
@@ -120,9 +135,17 @@ export function LeadForm() {
                 <p className="text-gray-400 mb-2">
                   Thank you! A licensed AZROC roofing specialist will call <span className="text-white font-medium">{leadData.phone}</span> within 2 hours.
                 </p>
+                {smsReminder && (
+                  <p className="text-emerald-400 text-sm mb-2 flex items-center justify-center gap-1.5">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    We'll text you at {leadData.phone} with your estimate details
+                  </p>
+                )}
                 <p className="text-gray-500 text-sm mb-6">Service: {leadData.serviceType} | ZIP: {leadData.zip}</p>
                 <button
-                  onClick={reset}
+                  onClick={handleReset}
                   className="text-[#B87333] text-sm hover:underline"
                 >
                   Submit another request
@@ -196,12 +219,10 @@ export function LeadForm() {
                   <svg className="w-5 h-5 text-[#B87333] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
-                  <div>
-                    <p className="text-sm text-gray-300">
-                      <span className="text-white font-medium">{leadData.serviceType}</span> in ZIP{" "}
-                      <span className="text-white font-medium">{leadData.zip}</span>
-                    </p>
-                  </div>
+                  <p className="text-sm text-gray-300">
+                    <span className="text-white font-medium">{leadData.serviceType}</span> in ZIP{" "}
+                    <span className="text-white font-medium">{leadData.zip}</span>
+                  </p>
                 </div>
 
                 <div>
@@ -221,6 +242,47 @@ export function LeadForm() {
                   </p>
                 </div>
 
+                {/* SMS Reminder checkbox */}
+                <div>
+                  <label className="flex items-start gap-3 cursor-pointer group">
+                    <div className="relative mt-0.5 flex-shrink-0">
+                      <input
+                        type="checkbox"
+                        checked={smsReminder}
+                        onChange={(e) => setSmsReminder(e.target.checked)}
+                        className="sr-only"
+                      />
+                      <div
+                        className={`w-5 h-5 rounded-md border-2 transition-all flex items-center justify-center ${
+                          smsReminder ? "bg-[#B87333] border-[#B87333]" : "border-white/30 group-hover:border-white/50"
+                        }`}
+                      >
+                        {smsReminder && (
+                          <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                          </svg>
+                        )}
+                      </div>
+                    </div>
+                    <span className="text-gray-300 text-sm">
+                      ✓ Send me a text reminder about my estimate
+                    </span>
+                  </label>
+
+                  <AnimatePresence>
+                    {smsReminder && phone.replace(/\D/g, "").length >= 10 && (
+                      <motion.p
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="text-emerald-400 text-xs mt-2 ml-8"
+                      >
+                        We'll text you at {phone} with your estimate details
+                      </motion.p>
+                    )}
+                  </AnimatePresence>
+                </div>
+
                 <button
                   type="submit"
                   className="w-full min-h-[52px] rounded-2xl bg-[#B87333] text-white font-bold text-base hover:bg-[#9a6028] transition-colors duration-200 pulse-copper"
@@ -230,7 +292,7 @@ export function LeadForm() {
 
                 <button
                   type="button"
-                  onClick={() => { setErrors({}); reset(); setZip(""); setPhone(""); setServiceType(""); }}
+                  onClick={handleReset}
                   className="w-full text-gray-500 text-sm hover:text-gray-300 transition-colors"
                 >
                   ← Back

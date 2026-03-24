@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "KI0z6317nneb139-OBo0f"
+uri = "file://artifacts/scottsdale-roofing/DEPLOY.md"
+type = "text"
+title = "DEPLOY.md — Your Deployment Instructions"

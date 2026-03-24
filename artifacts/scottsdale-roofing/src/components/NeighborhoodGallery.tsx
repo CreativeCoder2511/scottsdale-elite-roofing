@@ -129,6 +129,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           src={project.image}
           alt={project.title}
           className="w-full h-52 object-cover"
+          loading="lazy"
         />
         <div className="p-6">
           <div className="flex items-start justify-between gap-3 mb-3">
