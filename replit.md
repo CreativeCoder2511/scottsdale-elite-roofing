@@ -16,6 +16,36 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### `artifacts/scottsdale-roofing` (`@workspace/scottsdale-roofing`)
+
+Scottsdale Elite Roofing marketing website. React + Vite + Tailwind CSS + Framer Motion.
+
+**Features:**
+- Weather-driven hero section (OpenWeatherMap, lat 33.4942 / lon -111.9261, 10-min refresh)
+- Sunny mode: Heat-Shield headline | Storm mode: Emergency Monsoon Repair headline
+- Manual demo toggle (Sunny/Storm override)
+- AZROC #188504 compliance: authority strip + sticky navbar + footer
+- Glassmorphism navbar + cards (`glass`, `glass-card` CSS classes)
+- Design system: Matte Charcoal (#1A1A1B), Deep Slate (#2F2F31), Warm Copper (#B87333)
+- Fonts: Playfair Display (headings), Inter (body)
+- Trust bar with grayscale-to-color hover logos
+- 3-card service grid with staggered Framer Motion entrance
+- Before/after interactive drag slider with 2 project tabs
+- Financing calculator (amortization formula, default $15k / 60mo / 6.9% APR)
+- 2-step lead form (ZIP + service → phone → localStorage persist)
+- Mobile sticky bottom CTA bar (appears after 400px scroll)
+- `.env.example` with `VITE_WEATHER_API_KEY` documented
+
+**Key files:**
+- `src/App.tsx` — root component, weather hook wired
+- `src/hooks/useWeather.ts` — OpenWeatherMap integration
+- `src/hooks/useLeadForm.ts` — 2-step form state + localStorage
+- `src/components/` — AuthorityStrip, Navbar, Hero, TrustBar, ServiceGrid, BeforeAfterSlider, FinancingCalculator, LeadForm, Footer, StickyCallBar
+- `src/index.css` — full design system, glass utilities, copper animations
+- `.env.example` — env var documentation
+
 ## Structure
 
 ```text

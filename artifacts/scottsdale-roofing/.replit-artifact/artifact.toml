@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Scottsdale Elite Roofing"
+version = "1.0.0"
+id = "artifacts/scottsdale-roofing"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24233
+
+[services.development]
+run = "pnpm --filter @workspace/scottsdale-roofing run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/scottsdale-roofing", "run", "build" ]
+publicDir = "artifacts/scottsdale-roofing/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24233"
+BASE_PATH = "/"
