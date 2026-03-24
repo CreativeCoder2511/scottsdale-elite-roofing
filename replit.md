@@ -45,6 +45,17 @@ Scottsdale Elite Roofing marketing website. React + Vite + Tailwind CSS + Framer
 - `src/components/` — AuthorityStrip, Navbar, Hero, TrustBar, ServiceGrid, BeforeAfterSlider, FinancingCalculator, LeadForm, Footer, StickyCallBar
 - `src/index.css` — full design system, glass utilities, copper animations
 - `.env.example` — env var documentation
+- `.gitignore` — standard ignore rules
+
+**Additional sections (v2):**
+- `RoofHealthCalculator` — 4-question quiz, scoring (-0 to -100), animated SVG gauge, localStorage persist
+- `WeatherWidget` — live temp/condition/humidity/wind display + contextual alert banners (wind>15mph, rain, >100°F)
+- `NeighborhoodGallery` — filterable 3-col grid (Arcadia/Silverleaf/PV/DC Ranch), modal detail view, Unsplash images
+- `InsuranceClaimAssistant` — full claim form with photo upload/preview, insurance dropdown, authorization checkbox
+
+**GitHub Pages config:**
+- `package.json`: `homepage`, `predeploy`, `deploy` scripts; `gh-pages` dev dependency
+- `vite.config.ts`: base falls back to `/scottsdale-elite-roofing/` when `BASE_PATH` env not set
 
 ## Structure
 

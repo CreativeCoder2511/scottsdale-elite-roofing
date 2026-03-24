@@ -7,6 +7,8 @@ interface WeatherState {
   temp: number | null;
   condition: string;
   windSpeed: number | null;
+  humidity: number | null;
+  weatherId: number | null;
   loading: boolean;
   error: string | null;
   manualOverride: WeatherMode | null;
@@ -21,14 +23,12 @@ function determineMode(data: {
   temp: number;
   windSpeed: number;
 }): WeatherMode {
-  const { weatherId, temp, windSpeed } = data;
+  const { weatherId, windSpeed } = data;
   const stormCodes = [2, 3, 5, 6];
   const cloudyCodes = [8];
   const isStormCode = stormCodes.some((c) => Math.floor(weatherId / 100) === c);
   const isCloud = cloudyCodes.some((c) => Math.floor(weatherId / 100) === c) && weatherId > 801;
-  const isHot = temp > 95;
   const isWindy = windSpeed > 15;
-
   if (isStormCode || isWindy || isCloud) return "storm";
   return "sunny";
 }
@@ -39,6 +39,8 @@ export function useWeather() {
     temp: null,
     condition: "",
     windSpeed: null,
+    humidity: null,
+    weatherId: null,
     loading: false,
     error: null,
     manualOverride: null,
@@ -64,6 +66,7 @@ export function useWeather() {
       const data = await res.json();
       const temp = data.main.temp as number;
       const windSpeed = data.wind.speed as number;
+      const humidity = data.main.humidity as number;
       const weatherId = data.weather[0].id as number;
       const condition = data.weather[0].description as string;
       const mode = determineMode({ weatherId, temp, windSpeed });
@@ -72,6 +75,8 @@ export function useWeather() {
         loading: false,
         temp,
         windSpeed,
+        humidity,
+        weatherId,
         condition,
         mode: prev.manualOverride ?? mode,
       }));
